@@ -42,5 +42,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add proxies.json
-          git commit -m "Update proxies.json [skip ci]" --author="${AUTHOR_NAME} <${AUTHOR_EMAIL}>"
+          if [ -n "${AUTHOR_NAME}" ] && [ -n "${AUTHOR_EMAIL}" ]; then
+            git commit -m "Update proxies.json [skip ci]" --author="${AUTHOR_NAME} <${AUTHOR_EMAIL}>"
+          else
+            git commit -m "Update proxies.json [skip ci]"
+          fi
           git push
